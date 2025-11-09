@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Main Background - Soft Gradient (Peach to Pink to Blue) */
+    --background: 25 100% 97%;
+    --foreground: 220 15% 20%;
+
+    /* Cards - Clean White */
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
+
+    /* Popovers */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
+
+    /* Primary - Warm Coral/Orange */
+    --primary: 15 85% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Soft Pink */
+    --secondary: 340 75% 92%;
+    --secondary-foreground: 340 50% 30%;
+
+    /* Muted - Very Light Peach */
+    --muted: 20 60% 95%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Accent - Soft Blue/Purple */
+    --accent: 220 70% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Soft Red */
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border - Very Subtle */
+    --border: 20 30% 90%;
+    --input: 20 30% 90%;
+    --ring: 15 85% 65%;
+
+    --chart-1: 15 85% 65%; /* Primary */
+    --chart-2: 220 70% 70%; /* Accent */
+    --chart-3: 340 75% 92%; /* Secondary */
+    --chart-4: 20 60% 75%;
+    --chart-5: 220 10% 55%;
+
+    /* Radius - Very Rounded */
+    --radius: 1rem;
+    
+    /* Sidebar specific styles */
+    --sidebar-background: 220 12% 20%;
+    --sidebar-foreground: 30 10% 95%;
+    --sidebar-primary: 15 85% 70%;
+    --sidebar-primary-foreground: 220 15% 10%;
+    --sidebar-accent: 220 15% 25%;
+    --sidebar-accent-foreground: 30 10% 95%;
+    --sidebar-border: 220 15% 30%;
+    --sidebar-ring: 15 85% 70%;
+  }
+
+  .dark {
+    /* Dark Background - Deep Charcoal with warm undertone */
+    --background: 220 15% 15%;
+    --foreground: 30 10% 95%;
+
+    /* Dark Cards - Slightly lighter charcoal */
+    --card: 220 12% 20%;
+    --card-foreground: 30 10% 95%;
+
+    /* Dark Popovers */
+    --popover: 220 12% 20%;
+    --popover-foreground: 30 10% 95%;
+
+    /* Primary - Warm Coral (slightly brighter in dark) */
+    --primary: 15 85% 70%;
+    --primary-foreground: 220 15% 10%;
+
+    /* Secondary - Muted Pink */
+    --secondary: 340 40% 25%;
+    --secondary-foreground: 340 20% 90%;
+
+    /* Muted */
+    --muted: 220 15% 25%;
+    --muted-foreground: 220 10% 65%;
+
+    /* Accent - Soft Blue */
+    --accent: 220 60% 65%;
+    --accent-foreground: 220 15% 10%;
+
+    /* Destructive */
+    --destructive: 0 70% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders */
+    --border: 220 15% 30%;
+    --input: 220 15% 30%;
+    --ring: 15 85% 70%;
+    
+    --chart-1: 15 85% 70%; /* Primary */
+    --chart-2: 220 60% 65%; /* Accent */
+    --chart-3: 340 40% 25%; /* Secondary */
+    --chart-4: 30 10% 65%;
+    --chart-5: 30 10% 85%;
+    
+    /* Sidebar specific styles for dark mode */
+    --sidebar-background: 220 12% 20%;
+    --sidebar-foreground: 30 10% 95%;
+    --sidebar-primary: 15 85% 70%;
+    --sidebar-primary-foreground: 220 15% 10%;
+    --sidebar-accent: 220 15% 25%;
+    --sidebar-accent-foreground: 30 10% 95%;
+    --sidebar-border: 220 15% 30%;
+    --sidebar-ring: 15 85% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Pi AI signature gradient background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      135deg,
+      hsl(25, 100%, 97%) 0%,
+      hsl(340, 90%, 96%) 30%,
+      hsl(220, 80%, 96%) 70%,
+      hsl(200, 85%, 97%) 100%
+    );
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  .dark body::before {
+    background: linear-gradient(
+      135deg,
+      hsl(220, 15%, 15%) 0%,
+      hsl(220, 20%, 12%) 50%,
+      hsl(220, 15%, 15%) 100%
+    );
+    opacity: 1;
+  }
+}
+
+
+@layer utilities {
+  /* Soft gradient text effect */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      hsl(15, 85%, 65%),
+      hsl(340, 75%, 70%),
+      hsl(220, 70%, 70%)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Message bubble style */
+  .message-bubble {
+    @apply rounded-3xl px-4 py-3 shadow-sm;
+  }
+
+  /* User message (right side) */
+  .message-user {
+    @apply message-bubble bg-primary text-primary-foreground;
+  }
+
+  /* AI message (left side) */
+  .message-ai {
+    @apply message-bubble bg-card border border-border;
+  }
+
+  /* Soft shadow like Pi AI */
+  .soft-shadow {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  }
+  
+  .dark .soft-shadow {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Warm glow effect */
+  .warm-glow {
+    box-shadow: 0 0 30px rgba(255, 120, 80, 0.15);
+  }
+
+  /* Glass effect for cards */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .dark .glass-card {
+    background: rgba(40, 40, 50, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Smooth transitions */
+  .smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
