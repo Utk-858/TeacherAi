@@ -14,6 +14,9 @@ const fontCode = Source_Code_Pro({
 export const metadata: Metadata = {
   title: "Mentox",
   description: 'AI-powered tools for modern educators.',
+  icons: {
+    icon: '/image.png',
+  },
 };
 
 export default function RootLayout({
